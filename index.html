@@ -1,1 +1,408 @@
 
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>RAMU ROMEO</title>
+
+<style>
+
+* { box-sizing: border-box; }
+
+body {
+
+  margin: 0;
+
+  background: linear-gradient(145deg,#160d2b,#30204a);
+
+  color: #fff;
+
+  font-family: Arial, sans-serif;
+
+  min-height: 100vh;
+
+  text-align: center;
+
+  padding: 25px 16px;
+
+}
+
+h1 {
+
+  color: #e9c875;
+
+  font-size: 38px;
+
+  margin: 25px 0 5px;
+
+  letter-spacing: 2px;
+
+}
+
+.subtitle { color: #d7c8e8; margin-bottom: 28px; }
+
+h2 { color: #f1d58e; font-size: 21px; }
+
+.panel {
+
+  max-width: 520px;
+
+  margin: auto;
+
+  background: #241838;
+
+  border: 1px solid #b99a59;
+
+  border-radius: 20px;
+
+  padding: 22px 16px;
+
+  box-shadow: 0 8px 30px #08051080;
+
+}
+
+.modes {
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 10px;
+
+  margin: 20px 0;
+
+}
+
+button {
+
+  border: 1px solid #d4b66e;
+
+  border-radius: 12px;
+
+  padding: 14px 9px;
+
+  background: #49345e;
+
+  color: white;
+
+  font-size: 15px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+}
+
+button.active, button:hover {
+
+  background: #c49c4e;
+
+  color: #21152d;
+
+}
+
+input, textarea {
+
+  width: 100%;
+
+  border-radius: 12px;
+
+  border: 1px solid #c4a96b;
+
+  padding: 14px;
+
+  background: #fff;
+
+  color: #21152d;
+
+  font-size: 16px;
+
+  margin: 8px 0;
+
+}
+
+textarea { min-height: 105px; resize: vertical; }
+
+.main-button {
+
+  background: #d0aa5c;
+
+  color: #21152d;
+
+  width: 100%;
+
+  margin-top: 12px;
+
+  font-size: 17px;
+
+}
+
+.controls {
+
+  display: flex;
+
+  gap: 10px;
+
+  margin-top: 12px;
+
+}
+
+.controls button { flex: 1; }
+
+#answer {
+
+  background: #352448;
+
+  border-radius: 12px;
+
+  padding: 16px;
+
+  min-height: 90px;
+
+  margin-top: 18px;
+
+  text-align: left;
+
+  line-height: 1.6;
+
+  white-space: pre-wrap;
+
+}
+
+.small { color: #c9badb; font-size: 12px; margin-top: 18px; }
+
+</style>
+
+</head>
+
+<body>
+
+<h1>RAMU ROMEO</h1>
+
+<div class="subtitle">Your witty companion. Your honest friend.</div>
+
+<div class="panel">
+
+  <h2>What shall we do today?</h2>
+
+  <div class="modes">
+
+    <button class="active" onclick="chooseMode('Verdict',this)">⚖️ Verdict</button>
+
+    <button onclick="chooseMode('Opinion',this)">💡 Opinion</button>
+
+    <button onclick="chooseMode('Roast',this)">🔥 Roast</button>
+
+    <button onclick="chooseMode('Debate',this)">🥊 Debate</button>
+
+    <button onclick="chooseMode('Ask Ramu',this)" style="grid-column:span 2">🎩 Ask Ramu</button>
+
+  </div>
+
+  <p id="modeName">Mode: Verdict</p>
+
+  <textarea id="question" placeholder="Tell Ramu what's on your mind..."></textarea>
+
+  <button class="main-button" onclick="respond()">ASK RAMU ROMEO</button>
+
+  <div id="answer">Ramu Romeo is listening. Ask me anything!</div>
+
+  <div class="controls">
+
+    <button onclick="speakAnswer()">🔊 Speak</button>
+
+    <button onclick="stopSpeaking()">⏹ Stop</button>
+
+  </div>
+
+  <button class="main-button" onclick="listen()">🎤 Speak to Ramu</button>
+
+  <div class="small">
+
+    Ramu Romeo • Always honest, occasionally cheeky!
+
+  </div>
+
+</div>
+
+<script>
+
+let currentMode = "Verdict";
+
+function chooseMode(mode, button) {
+
+  currentMode = mode;
+
+  document.querySelectorAll(".modes button").forEach(b => {
+
+    b.classList.remove("active");
+
+  });
+
+  button.classList.add("active");
+
+  document.getElementById("modeName").textContent = "Mode: " + mode;
+
+}
+
+function respond() {
+
+  const question = document.getElementById("question").value.trim();
+
+  const answer = document.getElementById("answer");
+
+  if (!question) {
+
+    answer.textContent = "Arre! First tell me what's on your mind!";
+
+    return;
+
+  }
+
+  let opening = "";
+
+  switch(currentMode) {
+
+    case "Verdict":
+
+      opening = "RAMU'S VERDICT ⚖️\n\nLet's look at this fairly. ";
+
+      break;
+
+    case "Opinion":
+
+      opening = "RAMU'S HONEST OPINION 💡\n\nHere is how I see it. ";
+
+      break;
+
+    case "Roast":
+
+      opening = "RAMU'S ROAST 🔥\n\nYou asked for it! With affection, of course. ";
+
+      break;
+
+    case "Debate":
+
+      opening = "RAMU'S DEBATE 🥊\n\nLet's examine both sides. ";
+
+      break;
+
+    default:
+
+      opening = "ASK RAMU 🎩\n\nI'm all ears. ";
+
+  }
+
+  answer.textContent = opening +
+
+    "You asked: " + question +
+
+    "\n\nI can help you think this through. Let's examine the facts, consider another perspective, and arrive at a sensible conclusion. Remember, a good decision needs both a sharp mind and a little common sense!";
+
+}
+
+function speakAnswer() {
+
+  const text = document.getElementById("answer").textContent;
+
+  if (!("speechSynthesis" in window)) {
+
+    alert("Voice is not supported in this browser.");
+
+    return;
+
+  }
+
+  window.speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(text);
+
+  speech.lang = "en-IN";
+
+  speech.pitch = 0.75;
+
+  speech.rate = 0.88;
+
+  const voices = window.speechSynthesis.getVoices();
+
+  const voice = voices.find(v =>
+
+    /en-IN/i.test(v.lang) && /male/i.test(v.name)
+
+  ) || voices.find(v =>
+
+    /en-IN/i.test(v.lang)
+
+  ) || voices.find(v =>
+
+    /en-US/i.test(v.lang) && /male/i.test(v.name)
+
+  );
+
+  if (voice) speech.voice = voice;
+
+  window.speechSynthesis.speak(speech);
+
+}
+
+function stopSpeaking() {
+
+  if ("speechSynthesis" in window) {
+
+    window.speechSynthesis.cancel();
+
+  }
+
+}
+
+function listen() {
+
+  const SpeechRecognition =
+
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+
+    alert("Voice input is not supported here. Please type your question.");
+
+    return;
+
+  }
+
+  const recognition = new SpeechRecognition();
+
+  recognition.lang = "en-IN";
+
+  recognition.interimResults = false;
+
+  recognition.onresult = function(event) {
+
+    document.getElementById("question").value =
+
+      event.results[0][0].transcript;
+
+  };
+
+  recognition.onerror = function() {
+
+    alert("Voice input did not work. Please try again.");
+
+  };
+
+  recognition.start();
+
+}
+
+</script>
+
+</body>
+
+</html>
